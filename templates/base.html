@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}Intranet Docentes{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  {% if usuario %}
+  <header class="topo">
+    <strong>Intranet Docentes</strong>
+    <span class="quem">{{ usuario.nome }} · {{ usuario.perfil|capitalize }}
+      <a href="{{ url_for('sair') }}">Sair</a></span>
+  </header>
+  {% endif %}
+  <main>
+    {% with msgs = get_flashed_messages() %}
+      {% for m in msgs %}<p class="aviso">{{ m }}</p>{% endfor %}
+    {% endwith %}
+    {% block conteudo %}{% endblock %}
+  </main>
+</body>
+</html>

@@ -66,6 +66,8 @@ As disciplinas de cada professor vêm do cadastro: o professor não escolhe nada
 
 - `app.py` — aplicação Flask (ponto de entrada)
 - `criar_banco.py` — cria o banco de dados a partir do esquema
+- `templates/` — páginas HTML (login, início e páginas restritas)
+- `static/` — estilos (CSS)
 - `db/schema.sql` — esquema do banco e dados de exemplo
 - `requirements.txt` — dependências do Python
 - `docs/` — documentação do projeto (visão e escopo, protótipos, relatórios)
@@ -99,7 +101,7 @@ As disciplinas de cada professor vêm do cadastro: o professor não escolhe nada
    python criar_banco.py
    ```
 
-5. Execute a aplicação e abra http://127.0.0.1:5000 no navegador:
+5. Execute a aplicação e abra http://127.0.0.1:5000 no navegador (entre com `professor@impacta.edu.br` e a senha `senha123`; também há `professor2@`, `coordenacao@` e `secretaria@`):
 
    ```bash
    flask --app app run --debug
