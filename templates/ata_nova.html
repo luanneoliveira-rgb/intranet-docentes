@@ -1,0 +1,22 @@
+{% extends "layout_pagina.html" %}
+{% block titulo %}Registrar ata — Intranet Docentes{% endblock %}
+{% block conteudo %}
+<h1>Registrar ata</h1>
+<form method="post" enctype="multipart/form-data" class="card">
+  <label for="titulo">Título</label>
+  <input id="titulo" name="titulo" value="{{ form.get('titulo', '') }}" required maxlength="120">
+  <label for="reuniao">Reunião (opcional)</label>
+  <select id="reuniao" name="reuniao">
+    <option value="">Sem reunião vinculada</option>
+    {% for r in reunioes %}<option value="{{ r.id }}" {{ 'selected' if form.get('reuniao') == r.id|string }}>{{ r.titulo }} ({{ r.data }})</option>{% endfor %}
+  </select>
+  <label for="destino">Disciplina</label>
+  <select id="destino" name="destino">
+    <option value="geral">Geral</option>
+    {% for d in usuario.disciplinas %}<option value="{{ d.id }}" {{ 'selected' if form.get('destino') == d.id|string }}>{{ d.nome }}</option>{% endfor %}
+  </select>
+  <label for="arquivo">Arquivo da ata (PDF ou Word, até 10 MB)</label>
+  <input id="arquivo" name="arquivo" type="file" accept=".pdf,.doc,.docx" required>
+  <p style="margin-top:18px"><button type="submit">Registrar ata</button></p>
+</form>
+{% endblock %}

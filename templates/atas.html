@@ -1,0 +1,20 @@
+{% extends "layout_pagina.html" %}
+{% block titulo %}Atas — Intranet Docentes{% endblock %}
+{% block conteudo %}
+<h1>Atas de reunião</h1>
+{% if usuario.perfil in ('coordenacao', 'secretaria') %}<p><a class="btn btn-peq" href="{{ url_for('ata_nova') }}">+ Registrar ata</a></p>{% endif %}
+<form class="busca" method="get" action="{{ url_for('atas') }}">
+  <input type="search" name="q" value="{{ termo }}" placeholder="Buscar por título, disciplina ou reunião" aria-label="Buscar atas">
+  <button type="submit" style="width:auto">Buscar</button>
+</form>
+{% if termo %}<p class="suave">{{ atas|length }} resultado(s) para “{{ termo }}”. <a href="{{ url_for('atas') }}" style="color:var(--azul)">Limpar busca</a></p>{% endif %}
+{% for a in atas %}
+<article class="card">
+  <span class="tag">{{ a.disciplina or 'Geral' }}</span>
+  {% if a.reuniao %}<span class="tag">Reunião: {{ a.reuniao }}</span>{% endif %}
+  <h2>{{ a.titulo }}</h2>
+  <p class="suave" style="margin:0 0 8px;font-size:.85rem">Enviada por {{ a.enviado_por }} em {{ a.enviado_em }}</p>
+  <a class="btn btn-peq" href="{{ url_for('ata_arquivo', ata_id=a.id) }}">Baixar {{ a.arquivo_nome }}</a>
+</article>
+{% else %}<div class="card">Nenhuma ata encontrada.</div>{% endfor %}
+{% endblock %}

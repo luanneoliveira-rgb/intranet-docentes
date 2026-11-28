@@ -1,0 +1,26 @@
+<article class="card">
+  <span class="tag">{{ a.disciplina or 'Geral' }}</span>
+  {% if a.data_br %}<span class="tag">No calendário: {{ a.data_br }}</span>{% endif %}
+  <h2>{{ a.titulo }}</h2>
+  <p class="texto">{{ a.texto }}</p>
+  <p class="suave" style="margin:0 0 6px;font-size:.85rem">Publicado por {{ a.autor }} em {{ a.criado_em }}</p>
+  {% if usuario.perfil == 'professor' %}
+    {% if a.lido %}
+      <span class="ok">✓ Leitura confirmada</span>
+    {% else %}
+      <form method="post" action="{{ url_for('confirmar_leitura', aviso_id=a.id) }}">
+        <button class="btn-peq" type="submit">Confirmar leitura</button>
+      </form>
+    {% endif %}
+  {% elif usuario.perfil == 'coordenacao' %}
+    {% if a.total == 0 %}
+      <p class="suave" style="margin:6px 0 0">Nenhum professor cadastrado nesta disciplina.</p>
+    {% else %}
+    <details>
+      <summary>Leram {{ a.leram|length }} de {{ a.total }} professores</summary>
+      <p style="margin:8px 0 2px"><strong class="ok">Leram:</strong> {{ a.leram|join(', ') if a.leram else 'ninguém ainda' }}</p>
+      <p style="margin:2px 0"><strong>Ainda não leram:</strong> {{ a.faltam|join(', ') if a.faltam else 'todos já leram' }}</p>
+    </details>
+    {% endif %}
+  {% endif %}
+</article>
