@@ -16,53 +16,99 @@ Plataforma intranet responsiva que centraliza e automatiza a comunicação entre
 - Giovanna Rodrigues Pereira - RA: 2500628
 - Luanne Teles de Oliveira - RA: 2301320
 
-## Público-alvo
+## Perfis de usuário
 
-Professores, coordenadores de curso, secretaria de coordenação e membros dos Núcleos Docentes Estruturantes (NDEs). A direção acadêmica e a CPA também poderão usar a plataforma para validação e acompanhamento.
+| Perfil | O que faz |
+|---|---|
+| Professor | Vê os avisos gerais e os das suas disciplinas, confirma a leitura e confirma ou recusa presença nas reuniões (informando o motivo). Não publica avisos |
+| Coordenação | Visão geral: publica avisos gerais e por disciplina, coloca avisos no calendário, cadastra reuniões com o link do Meet, registra atas e vê quem leu cada aviso e quem vai às reuniões |
+| Secretaria | Registra atas e publica avisos no mural e no calendário (gerais e por disciplina) |
+
+As disciplinas de cada professor vêm do cadastro: o professor não escolhe nada no login.
 
 ## Funcionalidades previstas
 
-- **Gestão de reuniões e atas:** agendamento de reuniões com professores e membros do NDE, integração com agendas (Google Calendar/Outlook), convites e lembretes, e repositório de pautas e atas com busca e histórico
-- **Mural e calendário diário:** calendário letivo dia a dia, com substituições de aulas, avisos de infraestrutura e eventos, e avisos postados pelo coordenador
-- **Canal de comunicação direcionado:** mensagens e convites segmentados por público, com confirmação de leitura
+- **Autenticação:** login institucional e controle de acesso por perfil
+- **Mural e calendário diário:** avisos gerais e por disciplina, com histórico, busca e avisos vinculados a datas do calendário
+- **Confirmação de leitura:** o professor confirma e a coordenação acompanha quem leu
+- **Reuniões e atas:** reuniões com link do Google Meet, confirmação de presença com motivo e repositório de atas com busca
 - **Base de procedimentos e políticas:** tutoriais e documentos institucionais, com busca por palavras-chave
 
 ## Requisitos técnicos
 
 - Interface responsiva (smartphones, tablets e desktops), priorizando a experiência mobile
-- Autenticação com login institucional e controle de acesso por perfil (professor, coordenador, secretaria)
+- Autenticação com login institucional e controle de acesso por perfil (professor, coordenação, secretaria)
 - Criptografia de dados sensíveis
-- Exportação de relatórios e possibilidade de integração com sistemas acadêmicos existentes
+- Exportação de relatórios
 
 ## Fora do escopo
 
 - Aplicativo nativo (a solução é uma aplicação web responsiva)
 - Gestão financeira ou de recursos humanos
-- Integração com sistemas de terceiros além dos citados
+- Integração com sistemas de terceiros além do Google Calendar e do Google Meet (Outlook fica fora da versão inicial)
 
 ## Fases do projeto
 
 1. Levantamento de requisitos
 2. Prototipação e design
-3. Desenvolvimento iterativo (ciclos quinzenais)
+3. Desenvolvimento iterativo
 4. Testes e validação
 5. Treinamento e implantação
 6. Avaliação e monitoramento
 
 ## Tecnologias
 
-A definir pela equipe. Controle de versão: Git e GitHub.
+- Linguagem e framework: Python e Flask
+- Banco de dados: SQLite
+- Controle de versão: Git e GitHub
 
 ## Estrutura de diretórios
 
+- `app.py` — aplicação Flask (ponto de entrada)
+- `criar_banco.py` — cria o banco de dados a partir do esquema
+- `db/schema.sql` — esquema do banco e dados de exemplo
+- `requirements.txt` — dependências do Python
 - `docs/` — documentação do projeto (visão e escopo, protótipos, relatórios)
 
 ## Como executar
 
-As instruções serão adicionadas conforme a tecnologia for definida.
-
 1. Clone o repositório:
 
    ```bash
-   git clone <url-do-repositorio>
+   git clone https://github.com/luanneoliveira-rgb/intranet-docentes.git
+   cd intranet-docentes
    ```
+
+2. Crie e ative o ambiente virtual:
+
+   ```bash
+   python -m venv venv
+   venv\Scripts\activate        # Windows
+   source venv/bin/activate     # Linux ou macOS
+   ```
+
+3. Instale as dependências:
+
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+4. Crie o banco de dados:
+
+   ```bash
+   python criar_banco.py
+   ```
+
+5. Execute a aplicação e abra http://127.0.0.1:5000 no navegador:
+
+   ```bash
+   flask --app app run --debug
+   ```
+
+## Como contribuir
+
+1. Atualize a `main`: `git checkout main` e `git pull`.
+2. Crie uma branch para a sua tarefa: `git checkout -b feat/nome-da-tarefa`.
+3. Faça commits curtos: `git commit -m "Adiciona tela de login"`.
+4. Envie a branch: `git push -u origin feat/nome-da-tarefa`.
+5. Abra um Pull Request no GitHub para a `main`. Ninguém commita direto na `main`.
