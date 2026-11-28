@@ -1,0 +1,28 @@
+{% extends "layout_pagina.html" %}
+{% block titulo %}Calendário — Intranet Docentes{% endblock %}
+{% block conteudo %}
+<h1>Calendário</h1>
+<div class="mes">
+  <a class="btn btn-peq" href="{{ url_for('calendario', mes=anterior) }}">← Anterior</a>
+  <strong>{{ titulo_mes }}</strong>
+  <a class="btn btn-peq" href="{{ url_for('calendario', mes=proximo) }}">Próximo →</a>
+</div>
+<table class="cal" aria-label="Calendário de avisos">
+  <thead><tr><th>Dom</th><th>Seg</th><th>Ter</th><th>Qua</th><th>Qui</th><th>Sex</th><th>Sáb</th></tr></thead>
+  <tbody>
+  {% for semana in semanas %}<tr>
+    {% for c in semana %}
+    <td class="{{ 'fora' if not c.do_mes }} {{ 'hoje' if c.iso == hoje }} {{ 'sel' if c.iso == dia }}">
+      <a href="{{ url_for('calendario', mes=c.iso[:7], dia=c.iso) }}">{{ c.data.day }}
+        {% if c.qtd %}<br><span class="pontos">{{ c.qtd }} aviso{{ 's' if c.qtd > 1 }}</span>{% endif %}</a>
+    </td>
+    {% endfor %}
+  </tr>{% endfor %}
+  </tbody>
+</table>
+{% if dia %}
+<h2 style="margin-top:24px">Avisos de {{ dia_br }}</h2>
+{% for a in avisos_dia %}{% include "_aviso.html" %}
+{% else %}<div class="card">Nenhum aviso nesse dia.</div>{% endfor %}
+{% else %}<p class="suave" style="margin-top:16px">Clique em um dia para ver os avisos dele.</p>{% endif %}
+{% endblock %}

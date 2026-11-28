@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-br"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block titulo %}Intranet Docentes{% endblock %}</title>
+<style>
+:root{--bg:#0e1525;--card:#16213a;--borda:#26365a;--txt:#e8eefc;--suave:#a9b6d3;--azul:#4da3ff;--ok:#5ad19a;--aviso:#ffedd5;--avisotxt:#9a3412}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--txt)}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 20px;background:#131d34;border-bottom:1px solid var(--borda)}
+header a{color:var(--azul)}header .marca{font-weight:700;color:var(--txt);text-decoration:none}
+nav{display:flex;gap:16px;flex-wrap:wrap}
+main{max-width:860px;margin:0 auto;padding:24px 16px}
+.flash{background:var(--aviso);color:var(--avisotxt);padding:10px 14px;border-radius:8px;margin-bottom:12px}
+form.busca{display:flex;gap:8px;margin:16px 0 20px}
+input,select,textarea{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--borda);background:var(--card);color:var(--txt);font:inherit}
+label{display:block;margin:14px 0 6px;color:var(--suave);font-size:.92rem}
+button,.btn{padding:12px 18px;border:0;border-radius:10px;background:var(--azul);color:#06203d;font-weight:700;font-size:1rem;cursor:pointer;text-decoration:none;display:inline-block}
+.btn-peq{padding:8px 14px;font-size:.92rem}
+.card{background:var(--card);border:1px solid var(--borda);border-radius:12px;padding:16px 18px;margin-bottom:12px}
+.card h2{margin:6px 0 6px;font-size:1.1rem}
+.tag{display:inline-block;font-size:.78rem;padding:2px 8px;border-radius:99px;border:1px solid var(--borda);color:var(--suave);margin-right:4px}
+.suave{color:var(--suave)}.texto{white-space:pre-line;line-height:1.6;margin:0 0 8px}
+.ok{color:var(--ok);font-weight:600}
+details{margin-top:8px}summary{cursor:pointer;color:var(--azul)}
+.cal{width:100%;border-collapse:collapse;table-layout:fixed}
+.cal th{padding:8px 0;color:var(--suave);font-weight:600;font-size:.85rem}
+.cal td{border:1px solid var(--borda);height:64px;vertical-align:top;padding:0}
+.cal td a{display:block;height:100%;padding:6px;color:var(--txt);text-decoration:none}
+.cal td.fora a{color:#5d6b8a}.cal td.hoje{outline:2px solid var(--azul);outline-offset:-2px}
+.cal td.sel{background:#1d2c4d}
+.pontos{display:inline-block;margin-top:4px;font-size:.72rem;background:var(--azul);color:#06203d;border-radius:99px;padding:1px 7px;font-weight:700}
+.mes{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+@media (max-width:560px){.cal td{height:52px}.cal td a{padding:3px}}
+</style></head><body>
+<header><a class="marca" href="{{ url_for('inicio') }}">Intranet Docentes</a>
+<nav>
+<a href="{{ url_for('mural') }}">Mural</a>
+<a href="{{ url_for('calendario') }}">Calendário</a>
+<a href="{{ url_for('reunioes') }}">Reuniões</a>
+<a href="{{ url_for('atas') }}">Atas</a>
+<a href="{{ url_for('documentos') }}">Documentos</a>
+{% if usuario.perfil in ('coordenacao', 'secretaria') %}<a href="{{ url_for('aviso_novo') }}">Novo aviso</a>{% endif %}
+</nav>
+<span>{{ usuario.nome }} · {{ usuario.perfil|capitalize }} · <a href="{{ url_for('sair') }}">Sair</a></span></header>
+<main>
+{% with msgs = get_flashed_messages() %}{% for m in msgs %}<div class="flash">{{ m }}</div>{% endfor %}{% endwith %}
+{% block conteudo %}{% endblock %}
+</main></body></html>

@@ -1,16 +1,17 @@
-{% extends "base.html" %}
+{% extends "layout_pagina.html" %}
+{% block titulo %}Início — Intranet Docentes{% endblock %}
 {% block conteudo %}
 <h1>Olá, {{ usuario.nome }}</h1>
-<section class="cartao">
+<section class="card">
   <h2>Suas disciplinas</h2>
   {% if usuario.perfil == 'professor' %}
-    <p class="mudo">Vêm do seu cadastro. Você vê apenas os avisos gerais e os dessas disciplinas.</p>
+    <p class="suave">Vêm do seu cadastro. Você vê apenas os avisos gerais e os dessas disciplinas.</p>
   {% else %}
-    <p class="mudo">Você tem a visão de todas as disciplinas.</p>
+    <p class="suave">Você tem a visão de todas as disciplinas.</p>
   {% endif %}
   <ul>{% for d in usuario.disciplinas %}<li>{{ d.nome }}</li>{% endfor %}</ul>
 </section>
 {% if usuario.perfil in ('coordenacao', 'secretaria') %}
-<p><a class="botao" href="{{ url_for('publicar') }}">Publicar (exemplo de tela restrita)</a></p>
+<p><a class="btn btn-peq" href="{{ url_for('publicar') }}">Publicar (exemplo de tela restrita)</a></p>
 {% endif %}
 {% endblock %}

@@ -1,0 +1,46 @@
+{% extends "layout_pagina.html" %}
+{% block titulo %}Reuniões — Intranet Docentes{% endblock %}
+{% block conteudo %}
+<h1>Reuniões</h1>
+<p class="suave">
+  {% if usuario.perfil == 'professor' %}Reuniões gerais e das suas disciplinas. Confirme se você vai participar.{% else %}Todas as reuniões cadastradas.{% endif %}
+</p>
+{% if usuario.perfil == 'coordenacao' %}<p><a class="btn btn-peq" href="{{ url_for('reuniao_nova') }}">+ Nova reunião</a></p>{% endif %}
+{% for r in reunioes %}
+<article class="card">
+  <span class="tag">{{ r.disciplina or 'Geral' }}</span>
+  {% if r.encerrada %}<span class="tag">Encerrada</span>{% endif %}
+  <h2>{{ r.titulo }}</h2>
+  <p class="texto">{{ r.data_br }} às {{ r.hora }}</p>
+  <p style="margin:0 0 10px"><a class="btn btn-peq" href="{{ r.link_meet }}" target="_blank" rel="noopener noreferrer">Entrar no Google Meet</a></p>
+
+  {% if usuario.perfil == 'professor' %}
+    {% if r.minha %}
+      <p class="{{ 'ok' if r.minha.vai else '' }}" style="margin:0 0 8px">
+        {% if r.minha.vai %}✓ Você confirmou presença.{% else %}Você informou que não vai participar. Motivo: {{ r.minha.motivo }}{% endif %}
+      </p>
+    {% endif %}
+    <details {{ '' if r.minha else 'open' }}>
+      <summary>{{ 'Alterar resposta' if r.minha else 'Responder' }}</summary>
+      <form method="post" action="{{ url_for('confirmar_presenca', reuniao_id=r.id) }}">
+        <label><input type="radio" name="resposta" value="sim" style="width:auto" required> Vou participar</label>
+        <label><input type="radio" name="resposta" value="nao" style="width:auto" required> Não vou participar</label>
+        <label for="motivo{{ r.id }}">Motivo (obrigatório se não for)</label>
+        <textarea id="motivo{{ r.id }}" name="motivo" rows="2" placeholder="Explique o motivo da ausência"></textarea>
+        <p><button class="btn-peq" type="submit">Enviar resposta</button></p>
+      </form>
+    </details>
+
+  {% elif usuario.perfil == 'coordenacao' %}
+    <details>
+      <summary>Vão: {{ r.vao|length }} · Não vão: {{ r.nao_vao|length }} · Sem resposta: {{ r.sem_resposta|length }}</summary>
+      <p style="margin:8px 0 2px"><strong class="ok">Vão:</strong> {{ r.vao|join(', ') if r.vao else 'ninguém confirmou ainda' }}</p>
+      <p style="margin:2px 0"><strong>Não vão:</strong>
+        {% if r.nao_vao %}</p><ul style="margin:2px 0">{% for n in r.nao_vao %}<li>{{ n.nome }} — {{ n.motivo }}</li>{% endfor %}</ul>
+        {% else %}ninguém</p>{% endif %}
+      <p style="margin:2px 0"><strong>Sem resposta:</strong> {{ r.sem_resposta|join(', ') if r.sem_resposta else 'todos responderam' }}</p>
+    </details>
+  {% endif %}
+</article>
+{% else %}<div class="card">Nenhuma reunião cadastrada.</div>{% endfor %}
+{% endblock %}

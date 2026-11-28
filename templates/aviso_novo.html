@@ -1,0 +1,21 @@
+{% extends "layout_pagina.html" %}
+{% block titulo %}Novo aviso — Intranet Docentes{% endblock %}
+{% block conteudo %}
+<h1>Novo aviso</h1>
+<form method="post" class="card">
+  <label for="titulo">Título</label>
+  <input id="titulo" name="titulo" value="{{ form.get('titulo', '') }}" required maxlength="120">
+  <label for="texto">Texto</label>
+  <textarea id="texto" name="texto" rows="5" required>{{ form.get('texto', '') }}</textarea>
+  <label for="destino">Para quem</label>
+  <select id="destino" name="destino">
+    <option value="geral">Geral (todos os professores)</option>
+    {% for d in usuario.disciplinas %}
+    <option value="{{ d.id }}" {{ 'selected' if form.get('destino') == d.id|string }}>{{ d.nome }}</option>
+    {% endfor %}
+  </select>
+  <label for="data_calendario">Data no calendário (opcional)</label>
+  <input id="data_calendario" name="data_calendario" type="date" value="{{ form.get('data_calendario', '') }}">
+  <p style="margin-top:18px"><button type="submit">Publicar aviso</button></p>
+</form>
+{% endblock %}

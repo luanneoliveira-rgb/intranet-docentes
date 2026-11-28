@@ -1,0 +1,23 @@
+{% extends "layout_pagina.html" %}
+{% block titulo %}Nova reunião — Intranet Docentes{% endblock %}
+{% block conteudo %}
+<h1>Nova reunião</h1>
+<form method="post" class="card">
+  <label for="titulo">Título</label>
+  <input id="titulo" name="titulo" value="{{ form.get('titulo', '') }}" required maxlength="120">
+  <label for="data">Data</label>
+  <input id="data" name="data" type="date" value="{{ form.get('data', '') }}" required>
+  <label for="hora">Horário</label>
+  <input id="hora" name="hora" type="time" value="{{ form.get('hora', '') }}" required>
+  <label for="destino">Convidados</label>
+  <select id="destino" name="destino">
+    <option value="geral">Geral (todos os professores)</option>
+    {% for d in usuario.disciplinas %}
+    <option value="{{ d.id }}" {{ 'selected' if form.get('destino') == d.id|string }}>Professores de {{ d.nome }}</option>
+    {% endfor %}
+  </select>
+  <label for="link_meet">Link do Google Meet</label>
+  <input id="link_meet" name="link_meet" type="url" placeholder="https://meet.google.com/abc-defg-hij" value="{{ form.get('link_meet', '') }}" required>
+  <p style="margin-top:18px"><button type="submit">Cadastrar reunião</button></p>
+</form>
+{% endblock %}

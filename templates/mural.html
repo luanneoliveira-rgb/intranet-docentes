@@ -1,0 +1,16 @@
+{% extends "layout_pagina.html" %}
+{% block titulo %}Mural — Intranet Docentes{% endblock %}
+{% block conteudo %}
+<h1>Mural de avisos</h1>
+<p class="suave">
+  {% if usuario.perfil == 'professor' %}Você vê os avisos gerais e os das suas disciplinas.{% else %}Visão geral de todos os avisos.{% endif %}
+</p>
+{% if usuario.perfil in ('coordenacao', 'secretaria') %}<p><a class="btn btn-peq" href="{{ url_for('aviso_novo') }}">+ Novo aviso</a></p>{% endif %}
+<form class="busca" method="get" action="{{ url_for('mural') }}">
+  <input type="search" name="q" value="{{ termo }}" placeholder="Buscar nos avisos" aria-label="Buscar nos avisos">
+  <button type="submit" style="width:auto">Buscar</button>
+</form>
+{% if termo %}<p class="suave">{{ avisos|length }} resultado(s) para “{{ termo }}”. <a href="{{ url_for('mural') }}" style="color:var(--azul)">Limpar busca</a></p>{% endif %}
+{% for a in avisos %}{% include "_aviso.html" %}
+{% else %}<div class="card">Nenhum aviso encontrado.</div>{% endfor %}
+{% endblock %}
